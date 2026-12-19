@@ -72,7 +72,7 @@
     .selected-count { font-size: .85rem; color: #aac; white-space: nowrap; }
 
     /* grid */
-    main {
+    main, #xgrid {
       padding: 20px 24px;
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -148,7 +148,8 @@
     #print-area { display: none; }
 
     @media print {
-      header, main, .no-results { display: none !important; }
+      header, main, #xgrid, dialog, .no-results { display: none !important; }
+      body.view-joulu { background: #fff; }
       #print-area { display: block !important; }
       @page { size: A4; margin: 10mm; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -278,13 +279,274 @@
       color: rgba(255,255,255,.85);
       font-family: 'Segoe UI', system-ui, sans-serif;
     }
+
+    /* ══════════ Joulutiski ══════════ */
+    .view-tabs {
+      display: flex; flex: none; overflow: hidden;
+      border: 1.5px solid rgba(255,255,255,.3); border-radius: 8px;
+    }
+    .view-tab {
+      padding: 7px 14px; border: none; background: transparent;
+      color: rgba(255,255,255,.75); font-size: .85rem; font-weight: 700;
+      cursor: pointer; transition: all .15s;
+    }
+    .view-tab.active { background: #f6efe0; color: #1a2535; }
+    .view-tab:hover:not(.active) { color: #fff; background: rgba(255,255,255,.08); }
+
+    #controls-joulu, #xgrid { display: none; }
+    body.view-joulu #controls-marinadit, body.view-joulu #grid { display: none; }
+    body.view-joulu #controls-joulu { display: flex; }
+    body.view-joulu #xgrid { display: grid; }
+
+    @media screen { body.view-joulu { background: #efe9dc; } }
+    body.view-joulu header { background: #17352a; border-bottom: 2px solid #c8a45c; }
+    body.view-joulu header h1 { font-family: Georgia, 'Times New Roman', serif; }
+    body.view-joulu header h1 span { color: #c8a45c; }
+    body.view-joulu .view-tab.active { color: #17352a; }
+    body.view-joulu .btn-primary { background: #c8a45c; color: #17352a; }
+    body.view-joulu .selected-count { color: rgba(246,239,224,.7); }
+
+    .xtools { margin-left: auto; display: flex; gap: 2px; }
+    .btn-link {
+      background: none; border: none; cursor: pointer; padding: 7px 6px;
+      font-size: .8rem; font-weight: 600; color: rgba(246,239,224,.7);
+      text-decoration: underline; text-underline-offset: 3px;
+    }
+    .btn-link:hover { color: #fff; }
+    .btn-plain { background: #ebe5d6; color: #333; }
+
+    .xgroup-tabs { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px; }
+    .xgroup-tab {
+      padding: 5px 12px; border: 1.5px solid rgba(246,239,224,.25);
+      border-radius: 6px; font-size: .82rem; font-weight: 600;
+      cursor: pointer; background: transparent; color: rgba(246,239,224,.75);
+      transition: all .15s;
+    }
+    .xgroup-tab.active { background: #c8a45c; border-color: #c8a45c; color: #17352a; }
+    .xgroup-tab:hover:not(.active) { border-color: rgba(246,239,224,.6); color: #fff; }
+
+    .xgroup-head {
+      grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px;
+      padding: 6px 0 6px; border-bottom: 1px solid #c8a45c;
+    }
+    .xgroup-head:not(:first-child) { margin-top: 10px; }
+    .xgroup-head h2 {
+      font: 700 1.15rem Georgia, 'Times New Roman', serif; color: #17352a;
+    }
+    .xgroup-count { font-size: .8rem; color: #8a826f; }
+    .xgroup-actions { margin-left: auto; display: flex; gap: 6px; }
+    .xgroup-actions .xbtn { padding: 4px 11px; font-size: .78rem; }
+    .xbtn.strong { background: #17352a; border-color: #17352a; color: #f6efe0; }
+    .xbtn.strong:hover { background: #21483a; }
+    .xgroup-empty { grid-column: 1 / -1; font-size: .85rem; font-style: italic; color: #9a927f; padding: 2px 0 6px; }
+
+    .xcard {
+      background: #fffdf8; border-radius: 10px; overflow: hidden;
+      box-shadow: 0 2px 6px rgba(23,53,42,.14); display: flex;
+      flex-direction: column; cursor: pointer; position: relative;
+      transition: box-shadow .15s, transform .15s;
+    }
+    .xcard:hover { box-shadow: 0 6px 18px rgba(23,53,42,.2); transform: translateY(-2px); }
+    .xcard.selected { outline: 3px solid #7b1e2b; }
+    .xcard-check {
+      position: absolute; top: 12px; right: 12px;
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid rgba(246,239,224,.7);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem; color: #f6efe0;
+    }
+    .xcard.selected .xcard-check { background: #7b1e2b; border-color: #7b1e2b; }
+    .xcard-head {
+      background: #17352a; color: #f6efe0;
+      padding: 16px 44px 12px 16px; border-bottom: 2px solid #c8a45c;
+    }
+    .xcard-name {
+      font: 700 1.15rem/1.25 Georgia, 'Times New Roman', serif;
+      overflow-wrap: anywhere;
+    }
+    .xcard-price {
+      font: 700 1.35rem/1.2 Georgia, 'Times New Roman', serif;
+      color: #c8a45c; margin-top: 6px; overflow-wrap: anywhere;
+    }
+    .xcard-body { padding: 12px 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .xcard-desc {
+      font: italic .9rem/1.4 Georgia, 'Times New Roman', serif;
+      color: #4a4538; overflow-wrap: anywhere;
+    }
+    .xcard-ing {
+      font-size: .75rem; color: #666; line-height: 1.45;
+      border-top: 1px solid #ece5d5; padding-top: 7px; overflow-wrap: anywhere;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .xcard-ing strong { color: #444; }
+    .xcard-ing.empty { font-style: italic; color: #aaa; }
+    .xcard-foot { padding: 8px 16px 12px; display: flex; align-items: center; gap: 8px; }
+    .xcard-code {
+      font: 700 .82rem ui-monospace, 'Cascadia Mono', Consolas, 'Courier New', monospace;
+      letter-spacing: .08em; color: #17352a; background: #faf5e8;
+      border: 1px solid #c8a45c; border-radius: 4px; padding: 2px 8px;
+    }
+    .xcard-code.missing {
+      font: 600 .72rem 'Segoe UI', system-ui, sans-serif; letter-spacing: 0;
+      color: #aaa; background: none; border-style: dashed; border-color: #d0c8b6;
+    }
+    .xcard-actions { margin-left: auto; display: flex; gap: 6px; }
+    .xbtn {
+      border: 1px solid #d8d0bd; background: #fff; color: #333; border-radius: 5px;
+      padding: 3px 9px; font-size: .75rem; font-weight: 600; cursor: pointer;
+    }
+    .xbtn:hover { background: #f6efe0; }
+    .xbtn.danger { color: #7b1e2b; border-color: #e3c5c9; }
+
+    dialog:not([open]) { display: none; }
+    #xdialog, #xgdialog {
+      margin: auto; border: none; border-radius: 12px; padding: 0;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+    #xdialog  { width: min(520px, 94vw); }
+    #xgdialog { width: min(1080px, 96vw); max-height: 92vh; }
+    #xgdialog form { display: flex; flex-direction: column; max-height: 92vh; }
+    #xdialog::backdrop, #xgdialog::backdrop { background: rgba(10,25,20,.55); }
+
+    /* group editor: one row per product */
+    .xg-body { padding: 14px 20px 16px; overflow: auto; flex: 1; }
+    .xg-cols, .xg-row {
+      display: grid; grid-template-columns: 2fr 1.1fr 78px 2fr 76px; gap: 6px 8px;
+    }
+    .xg-cols { font-size: .74rem; font-weight: 700; color: #555; padding-bottom: 6px; }
+    .xg-row { padding: 10px 6px; margin: 0 -6px; border-top: 1px solid #ece5d5; border-radius: 6px; }
+    .xg-row input, .xg-row textarea {
+      width: 100%; padding: 7px 9px; border: 1px solid #cfc8b8; border-radius: 6px;
+      font: inherit; font-size: .9rem; color: #222; background: #fff;
+    }
+    .xg-row input:focus, .xg-row textarea:focus { outline: 2px solid #c8a45c; border-color: #c8a45c; }
+    .xg-row textarea { grid-column: 1 / 5; resize: vertical; line-height: 1.35; min-height: 44px; }
+    .xg-row .xbtn { align-self: center; padding: 6px 4px; }
+    .xg-row.removed input, .xg-row.removed textarea { opacity: .45; text-decoration: line-through; background: #f3efe6; }
+    .xg-row.error { background: #fbeaec; }
+    .xg-add { margin-top: 10px; padding: 6px 12px; font-size: .82rem; }
+    .xg-hint { font-size: .72rem; color: #888; margin-top: 10px; }
+    @media (max-width: 720px) {
+      .xg-cols { display: none; }
+      .xg-row { grid-template-columns: 1fr 1fr; }
+      .xg-row textarea { grid-column: 1 / -1; }
+    }
+    .xform-head {
+      background: #17352a; color: #f6efe0; padding: 14px 20px;
+      font: 700 1.1rem Georgia, 'Times New Roman', serif;
+      border-bottom: 2px solid #c8a45c;
+    }
+    .xform-body { padding: 16px 20px 4px; display: grid; gap: 12px; }
+    .xrow { display: grid; grid-template-columns: 1fr 130px; gap: 12px; }
+    .xfield label { display: block; font-size: .78rem; font-weight: 700; color: #444; margin-bottom: 4px; }
+    .xfield input, .xfield textarea, .xfield select {
+      width: 100%; padding: 8px 10px; border: 1px solid #cfc8b8; border-radius: 6px;
+      font: inherit; font-size: .95rem; color: #222; background: #fff;
+    }
+    .xfield textarea { min-height: 96px; resize: vertical; line-height: 1.4; }
+    .xfield input:focus, .xfield textarea:focus, .xfield select:focus { outline: 2px solid #c8a45c; border-color: #c8a45c; }
+    .xhint { font-size: .72rem; color: #888; margin-top: 3px; }
+    .xform-errors {
+      background: #fbeaec; color: #7b1e2b; border-radius: 6px;
+      padding: 8px 12px; font-size: .82rem; line-height: 1.5;
+    }
+    .xform-foot { padding: 12px 20px 16px; display: flex; justify-content: flex-end; gap: 8px; }
+
+    /* ── joulutiski: staff cards (print) ── */
+    .xicard {
+      display: flex; flex-direction: column; overflow: hidden;
+      background: #fff; border-top: 1px solid #d9d2c0; min-height: 0;
+    }
+    .xicard:first-child { border-top: none; }
+    .xicard-header {
+      background: #17352a; color: #f6efe0; padding: 2.5mm 8mm;
+      display: flex; align-items: center; gap: 5mm; flex-shrink: 0;
+      border-bottom: .6mm solid #c8a45c;
+    }
+    .xicard-name {
+      flex: 1; min-width: 0; overflow-wrap: anywhere;
+      font: 800 15pt/1.2 'Segoe UI', system-ui, sans-serif; letter-spacing: .02em;
+    }
+    .xicard-price {
+      font: 600 10.5pt 'Segoe UI', system-ui, sans-serif;
+      color: rgba(246,239,224,.85); white-space: nowrap;
+    }
+    .xicard-code {
+      font: 700 17pt/1 ui-monospace, 'Cascadia Mono', Consolas, 'Courier New', monospace;
+      letter-spacing: .12em; color: #fff; white-space: nowrap; text-align: center;
+      border: .5mm solid #c8a45c; border-radius: 1mm;
+      padding: 1.6mm 3mm 1.2mm; min-width: 24mm; min-height: 9.5mm;
+    }
+    .xicard-body {
+      padding: 2.5mm 8mm; flex: 1; min-height: 0;
+      display: flex; align-items: flex-start;
+    }
+    .xicard-ingredients {
+      font: 11pt/1.5 'Segoe UI', system-ui, sans-serif; color: #333;
+      overflow-wrap: anywhere;
+    }
+    .xicard-ingredients { margin: auto 0; }
+    .xicard-ingredients.md { font-size: 9.5pt; line-height: 1.4; }
+    .xicard-ingredients.sm { font-size: 8pt; line-height: 1.35; }
+    .xicard-ingredients.xs { font-size: 7pt; line-height: 1.3; }
+    .xicard-ingredients strong { color: #111; font-weight: 700; }
+
+    /* ── joulutiski: customer price cards (print) ── */
+    .xscard {
+      position: relative; display: flex; flex-direction: column; justify-content: center;
+      background: #17352a; color: #f6efe0; padding: 0 10mm;
+      overflow: hidden; min-height: 0;
+      border-top: 1px solid rgba(200,164,92,.3);
+    }
+    .xscard:first-child { border-top: none; }
+    .xscard::before {
+      content: ''; position: absolute; inset: 2.5mm; pointer-events: none;
+      border: .25mm solid rgba(200,164,92,.55);
+    }
+    .xscard-top {
+      display: flex; flex-wrap: wrap; align-items: flex-end; align-items: last baseline;
+      gap: 0 calc(6mm * var(--xs, 1));
+    }
+    .xscard-name {
+      flex: 1 1 0; max-width: 100%; overflow-wrap: break-word;
+      font: 700 27pt/1.12 Georgia, 'Times New Roman', serif; letter-spacing: .01em;
+      font-size: calc(27pt * var(--xs, 1));
+    }
+    .xscard-name.md { font-size: calc(23pt * var(--xs, 1)); }
+    .xscard-name.sm { font-size: calc(19pt * var(--xs, 1)); }
+    .xscard-price {
+      flex: none; margin-left: auto; white-space: nowrap; color: #c8a45c;
+      font: 700 30pt/1.12 Georgia, 'Times New Roman', serif;
+      font-size: calc(30pt * var(--xs, 1));
+    }
+    .xscard-price .unit { font-size: .55em; font-weight: 400; margin-left: .12em; }
+    .xscard-price.long { font-size: calc(22pt * var(--xs, 1)); }
+    .xscard-rule {
+      position: relative; height: .3mm; background: #c8a45c;
+      margin: calc(3.2mm * var(--xs, 1)) 0 calc(2.6mm * var(--xs, 1));
+    }
+    .xscard-rule::after {
+      content: ''; position: absolute; left: 50%; top: 50%;
+      width: 1.9mm; height: 1.9mm; background: #c8a45c;
+      transform: translate(-50%, -50%) rotate(45deg);
+      box-shadow: 0 0 0 1.3mm #17352a;
+    }
+    .xscard-desc {
+      font: italic 14pt/1.3 Georgia, 'Times New Roman', serif;
+      font-size: calc(14pt * var(--xs, 1));
+      color: rgba(246,239,224,.85); overflow-wrap: anywhere;
+    }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>Marinadi<span>kortit</span></h1>
-  <div class="controls">
+  <h1 id="pageTitle">Marinadi<span>kortit</span></h1>
+  <div class="view-tabs">
+    <button class="view-tab active" data-view="marinadit" onclick="setView('marinadit')">Marinadikortit</button>
+    <button class="view-tab" data-view="joulu" onclick="setView('joulu')">Joulutiski</button>
+  </div>
+  <div class="controls" id="controls-marinadit">
     <div class="brand-tabs">
       <button class="brand-tab active" onclick="setBrand('')">Kaikki</button>
       <button class="brand-tab" onclick="setBrand('kk')">Kapteenin Kastikkeet</button>
@@ -312,10 +574,91 @@
     <span class="selected-count" id="selCount">0 valittu</span>
     <button class="btn btn-primary" onclick="generatePDF()">🖨️ Tulosta / PDF</button>
   </div>
+  <div class="controls" id="controls-joulu">
+    <input type="search" id="xsearch" placeholder="Hae joulutuotteita…" oninput="renderXmas()">
+    <button class="btn btn-primary" onclick="xmasOpenForm()">+ Lisää tuote</button>
+    <button class="btn btn-ghost" onclick="xmasSelectAll()">Valitse kaikki</button>
+    <button class="btn btn-ghost" onclick="xmasDeselectAll()">Poista valinnat</button>
+    <span class="selected-count" id="xselCount">0 valittu</span>
+    <button class="btn btn-primary" onclick="generatePDF()">🖨️ Tulosta / PDF</button>
+    <select id="xperPage" title="Korttien koko tulosteessa">
+      <option value="6">6 korttia / sivu</option>
+      <option value="4">4 korttia / sivu</option>
+      <option value="3">3 korttia / sivu</option>
+      <option value="2">2 korttia / sivu</option>
+    </select>
+    <div class="xtools">
+      <button class="btn-link" onclick="xmasExport()" title="Tallenna tuotelista tiedostoon">Vie</button>
+      <button class="btn-link" onclick="document.getElementById('ximport').click()" title="Lue tuotelista tiedostosta">Tuo</button>
+      <button class="btn-link" onclick="xmasReset()">Palauta oletukset</button>
+      <input type="file" id="ximport" accept="application/json,.json" hidden onchange="xmasImport(this.files[0]); this.value=''">
+    </div>
+    <div class="xgroup-tabs" id="xgroupTabs"></div>
+  </div>
 </header>
 
 <main id="grid"></main>
+<section id="xgrid"></section>
 <div id="print-area"></div>
+
+<dialog id="xdialog">
+  <form novalidate onsubmit="xmasSubmitForm(event)">
+    <div class="xform-head" id="xformTitle">Lisää tuote</div>
+    <div class="xform-body">
+      <div class="xform-errors" id="xformErrors" hidden></div>
+      <div class="xfield">
+        <label for="xfName">Tuotteen nimi</label>
+        <input type="text" id="xfName" maxlength="60" autocomplete="off">
+      </div>
+      <div class="xfield">
+        <label for="xfGroup">Ryhmä</label>
+        <select id="xfGroup"></select>
+      </div>
+      <div class="xrow">
+        <div class="xfield">
+          <label for="xfPrice">Hinta</label>
+          <input type="text" id="xfPrice" maxlength="24" autocomplete="off" placeholder="39,90 €/kg">
+        </div>
+        <div class="xfield">
+          <label for="xfCode">Tuotekoodi</label>
+          <input type="text" id="xfCode" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="0000">
+        </div>
+      </div>
+      <div class="xfield">
+        <label for="xfDesc">Kuvaus (valinnainen)</label>
+        <input type="text" id="xfDesc" maxlength="90" autocomplete="off">
+        <div class="xhint">Lyhyt rivi asiakkaan korttiin.</div>
+      </div>
+      <div class="xfield">
+        <label for="xfIng">Ainesosat (valinnainen)</label>
+        <textarea id="xfIng" maxlength="900"></textarea>
+        <div class="xhint">Tulostuu henkilökunnan korttiin. Yleisimmät allergeenit lihavoidaan automaattisesti, ja ISOILLA KIRJAIMILLA kirjoitettu sana lihavoidaan aina – tarkista tuloste.</div>
+      </div>
+    </div>
+    <div class="xform-foot">
+      <button type="button" class="btn btn-plain" onclick="document.getElementById('xdialog').close()">Peruuta</button>
+      <button type="submit" class="btn btn-primary">Tallenna</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="xgdialog">
+  <form novalidate onsubmit="event.preventDefault()">
+    <div class="xform-head" id="xgTitle">Muokkaa ryhmää</div>
+    <div class="xg-body">
+      <div class="xform-errors" id="xgErrors" hidden></div>
+      <div class="xg-cols"><span>Tuotteen nimi</span><span>Hinta</span><span>Koodi</span><span>Kuvaus asiakkaalle</span><span></span></div>
+      <div id="xgRows"></div>
+      <button type="button" class="xbtn xg-add" onclick="xmasGroupAddRow()">+ Lisää rivi</button>
+      <div class="xg-hint">Tyhjäksi jätetty uusi rivi ohitetaan. Koodi on nelinumeroinen tai tyhjä. Ainesosat tulostuvat henkilökunnan korttiin.</div>
+    </div>
+    <div class="xform-foot">
+      <button type="button" class="btn btn-plain" onclick="document.getElementById('xgdialog').close()">Peruuta</button>
+      <button type="button" class="btn btn-plain" onclick="xmasGroupSave(false)">Tallenna</button>
+      <button type="button" class="btn btn-primary" onclick="xmasGroupSave(true)">Tallenna ja tulosta</button>
+    </div>
+  </form>
+</dialog>
 
 <script>
 const ALLERGENS = [
@@ -1122,6 +1465,557 @@ function generatePDF() {
 }
 
 render();
+</script>
+
+<!-- Joulutiski on omassa lohkossaan: jos vanha selain ei ymmärrä sitä, marinadikortit toimivat silti. -->
+<script>
+/* ══════════ Joulutiski ══════════ */
+
+// Vaihda avain aina, kun oletuslista (XMAS_SEED) vaihtuu,
+// jotta selaimeen tallennettu vanha lista ei peitä uutta.
+const XMAS_KEY = 'joulutiski.products.v4';
+const MARINADE_TITLE = document.title;
+const XMAS_TITLE = 'Joulutiski – hintakortit';
+
+// Tuoteryhmät siinä järjestyksessä, jossa ne näkyvät ruudulla ja tulosteessa.
+// Ryhmätön tuote (group: '') näkyy ryhmässä ”Muut”.
+const XMAS_GROUPS = [
+  { key: 'kalasalaatit', label: 'Kalasalaatit' },
+  { key: 'savukalat',    label: 'Savukalat' },
+  { key: 'graavikalat',  label: 'Graavikalat' },
+  { key: 'kinkut',       label: 'Kinkut ja kalkkunat' },
+  { key: 'pasteijat',    label: 'Maksapasteijat' },
+  { key: 'leikkeleet',   label: 'Punaiset leikkeleet' },
+];
+const XMAS_OTHER_LABEL = 'Muut';
+
+// Joulutiskin tuotteet (19.12.2026). Koodi = punnitus-EAN:n numerot 5–8.
+// Hinnat sisältävät arvonlisäveron. Kuvaukset ja ainesosat lisätään sivulla.
+const XMAS_SEED = [
+  { group: 'kalasalaatit', name: 'Kylmäsavulohisalaatti', price: '19,95 €/kg', code: '9779', description: '', ingredients: '' },
+  { group: 'kalasalaatit', name: 'Lämminsavulohiviettelys', price: '19,95 €/kg', code: '9780', description: '', ingredients: '' },
+  { group: 'kalasalaatit', name: 'Talon Katkarapu-Skagen', price: '19,95 €/kg', code: '4189', description: '', ingredients: '' },
+  { group: 'kalasalaatit', name: 'Mango-Curry Jokirapusalaatti', price: '24,95 €/kg', code: '9782', description: '', ingredients: '' },
+  { group: 'kalasalaatit', name: 'Valkosipuli-Jokirapusalaatti', price: '24,95 €/kg', code: '', description: '', ingredients: '' },
+  { group: 'kalasalaatit', name: 'Sweet-Chili Jokirapusalaatti', price: '24,95 €/kg', code: '9789', description: '', ingredients: '' },
+  { group: 'savukalat', name: 'Myrskylän Savulohifilee', price: '34,95 €/kg', code: '4481', description: '', ingredients: '' },
+  { group: 'savukalat', name: 'Oman Uunin Savulohifilee', price: '24,95 €/kg', code: '4393', description: '', ingredients: '' },
+  { group: 'savukalat', name: 'Loimulohifilee', price: '32,95 €/kg', code: '4484', description: '', ingredients: '' },
+  { group: 'savukalat', name: 'Tulisavukirjolohifilee Kalalappi', price: '29,94 €/kg', code: '4522', description: '', ingredients: '' },
+  { group: 'graavikalat', name: 'Graavilohiviipaleet', price: '39,95 €/kg', code: '4485', description: '', ingredients: '' },
+  { group: 'graavikalat', name: 'Kylmäsavulohiviipaleet', price: '49,95 €/kg', code: '1943', description: '', ingredients: '' },
+  { group: 'graavikalat', name: 'Rosé Graavilohipala', price: '26,95 €/kg', code: '4040', description: '', ingredients: '' },
+  { group: 'graavikalat', name: 'Graavisiikafilee palana', price: '44,67 €/kg', code: '4003', description: '', ingredients: '' },
+  { group: 'graavikalat', name: 'Graavisiika viipaloitu', price: '64,96 €/kg', code: '5862', description: '', ingredients: '' },
+  { group: 'graavikalat', name: 'Kirjolohenmäti tuore', price: '59,86 €/kg', code: '4063', description: '', ingredients: '' },
+  { group: 'kinkut', name: 'Joulukinkku, meillä paistettu, viipaleina', price: '22,00 €/kg', code: '7002', description: '', ingredients: '' },
+  { group: 'kinkut', name: 'Joulukinkku Makuliha siivuina', price: '24,99 €/kg', code: '7070', description: '', ingredients: '' },
+  { group: 'kinkut', name: 'Makuliha Palvikalkkuna', price: '20,99 €/kg', code: '7630', description: '', ingredients: '' },
+  { group: 'pasteijat', name: 'HK Maksapasteija', price: '16,91 €/kg', code: '7607', description: '', ingredients: '' },
+  { group: 'pasteijat', name: 'HK:n Kalaasi Maksapasteija', price: '17,87 €/kg', code: '7606', description: '', ingredients: '' },
+  { group: 'pasteijat', name: 'Makuliha Maksapasteija', price: '15,60 €/kg', code: '7182', description: '', ingredients: '' },
+  { group: 'pasteijat', name: 'Ankka-appelsiinipaté', price: '39,95 €/kg', code: '7262', description: '', ingredients: '' },
+  { group: 'pasteijat', name: 'Karpalopaté Belgialainen', price: '29,95 €/kg', code: '7180', description: '', ingredients: '' },
+  { group: 'leikkeleet', name: 'Herkkupaahtopaisti', price: '39,90 €/kg', code: '7169', description: '', ingredients: '' },
+  { group: 'leikkeleet', name: 'Riimihärkä', price: '55,62 €/kg', code: '7107', description: '', ingredients: '' },
+  { group: 'leikkeleet', name: 'Kylmäsavuporo', price: '99,90 €/kg', code: '', description: '', ingredients: '' },
+  { group: '', name: 'Makuliha Keitetty kieli', price: '33,34 €/kg', code: '7154', description: '', ingredients: '' },
+  { group: '', name: 'Makuliha Herkkuhyytelö', price: '10,32 €/kg', code: '4685', description: '', ingredients: '' },
+];
+
+// Marinadien allergeenisanaston lisäksi tiskin tavallisimmat kalat ja maitotuotteet.
+const XMAS_ALLERGEN_KEYS = [
+  ...ALLERGENS.flatMap(a => a.keys),
+  'kala', 'lohi', 'siika', 'silli', 'muikku', 'kuha', 'ahven', 'hauki', 'turska',
+  'taimen', 'nieriä', 'kampela', 'haili', 'mäti', 'kaviaari',
+  'kerma', 'juusto', 'jogurtti', 'rahka', 'piimä', 'smetana',
+  // taivutusmuotoja, joissa vartalo muuttuu
+  'lohen', 'lohta', 'siian', 'hauen', 'mädin', 'sinapin', 'maido', 'munia', 'rukii',
+];
+const XMAS_ALLERGEN_WORDS = new Set(['voi', 'voita', 'voin']);
+
+let activeView = 'marinadit';
+let xmasActiveGroup = null;   // null = kaikki, '' = Muut, muuten ryhmän avain
+let xmasSelected = new Set();
+let xmasSaveWarned = false;
+let xmasProducts = xmasLoad();
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+/* ── view switch ── */
+
+function setView(view) {
+  activeView = view === 'joulu' ? 'joulu' : 'marinadit';
+  const joulu = activeView === 'joulu';
+  document.body.classList.toggle('view-joulu', joulu);
+  document.querySelectorAll('.view-tab').forEach(t => t.classList.toggle('active', t.dataset.view === activeView));
+  document.getElementById('pageTitle').innerHTML = joulu ? 'Joulu<span>tiski</span>' : 'Marinadi<span>kortit</span>';
+  document.title = joulu ? XMAS_TITLE : MARINADE_TITLE;
+
+  const wantHash = joulu ? '#joulu' : '';
+  if (location.hash !== wantHash) {
+    try { history.replaceState(null, '', joulu ? '#joulu' : location.pathname + location.search); }
+    catch { location.hash = wantHash; }
+  }
+  joulu ? renderXmas() : render();
+}
+
+function viewFromHash() { return location.hash === '#joulu' ? 'joulu' : 'marinadit'; }
+
+window.addEventListener('hashchange', () => {
+  if (viewFromHash() !== activeView) setView(viewFromHash());
+});
+
+/* ── data ── */
+
+function xmasValidate(p) {
+  const errors = [];
+  if (!String(p.name ?? '').trim())  errors.push('Anna tuotteen nimi.');
+  if (!String(p.price ?? '').trim()) errors.push('Anna hinta.');
+  const code = String(p.code ?? '').trim();
+  if (code && !/^\d{4}$/.test(code)) errors.push('Tuotekoodissa on oltava tasan neljä numeroa.');
+  return errors;
+}
+
+// Palauttaa tuotelistan tai null, jos data ei ole kelvollinen tuotelista.
+function xmasParseList(data) {
+  if (!Array.isArray(data)) return null;
+  const str = v => (typeof v === 'string' || typeof v === 'number') ? String(v).trim() : '';
+  const out = [];
+  for (const raw of data) {
+    if (!raw || typeof raw !== 'object') return null;
+    const p = {
+      group: XMAS_GROUPS.some(g => g.key === raw.group) ? raw.group : '',
+      name: str(raw.name), price: str(raw.price), description: str(raw.description),
+      code: str(raw.code), ingredients: str(raw.ingredients),
+    };
+    if (xmasValidate(p).length) return null;
+    out.push({ id: out.length + 1, ...p });
+  }
+  return out;
+}
+
+function xmasLoad() {
+  try {
+    const raw = localStorage.getItem(XMAS_KEY);
+    if (raw !== null) {
+      const list = xmasParseList(JSON.parse(raw));
+      if (list) return list;
+    }
+  } catch { /* ei tallennustilaa tai rikkinäinen data → oletuslista */ }
+  return xmasParseList(XMAS_SEED);
+}
+
+function xmasPlain() { return xmasProducts.map(({ id, ...rest }) => rest); }
+
+function xmasSave() {
+  try {
+    localStorage.setItem(XMAS_KEY, JSON.stringify(xmasPlain()));
+  } catch {
+    if (!xmasSaveWarned) {
+      xmasSaveWarned = true;
+      alert('Tuotteita ei voitu tallentaa tähän selaimeen. Muutokset katoavat, kun sivu suljetaan – ota lista talteen Vie-painikkeella.');
+    }
+  }
+}
+
+function xmasNextId() { return xmasProducts.reduce((m, p) => Math.max(m, p.id), 0) + 1; }
+
+function xmasExport() {
+  const blob = new Blob([JSON.stringify(xmasPlain(), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'joulutiski-tuotteet.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+async function xmasImport(file) {
+  if (!file) return;
+  let list = null;
+  try { list = xmasParseList(JSON.parse(await file.text())); } catch { list = null; }
+  if (!list) {
+    alert('Tiedostoa ei voitu lukea tuotelistaksi. Nykyinen lista säilyi ennallaan.');
+    return;
+  }
+  if (!confirm(`Korvataanko nykyiset ${xmasProducts.length} tuotetta tiedoston ${list.length} tuotteella?`)) return;
+  xmasProducts = list;
+  xmasSelected.clear();
+  xmasActiveGroup = null;
+  xmasSave();
+  renderXmas();
+}
+
+function xmasReset() {
+  if (!confirm('Palautetaanko oletustuotteet? Kaikki tähän selaimeen tallennetut muutokset poistetaan.')) return;
+  try { localStorage.removeItem(XMAS_KEY); } catch { /* ei tallennustilaa */ }
+  xmasProducts = xmasParseList(XMAS_SEED);
+  xmasSelected.clear();
+  xmasActiveGroup = null;
+  renderXmas();
+}
+
+/* ── screen ── */
+
+function xmasHighlight(text) {
+  return String(text).split(/([\p{L}\d]+)/u).map((part, i) => {
+    if (i % 2 === 0) return esc(part);
+    const low = part.toLowerCase();
+    const hit = /^\p{Lu}{3,}$/u.test(part)
+      || XMAS_ALLERGEN_WORDS.has(low)
+      || XMAS_ALLERGEN_KEYS.some(k => low.includes(k));
+    return hit ? `<strong>${esc(part)}</strong>` : esc(part);
+  }).join('');
+}
+
+// Näytettävät ryhmät järjestyksessä; ”Muut” vain, jos jokin tuote on ilman ryhmää.
+function xmasGroupList() {
+  const list = XMAS_GROUPS.slice();
+  if (xmasProducts.some(p => !p.group)) list.push({ key: '', label: XMAS_OTHER_LABEL });
+  return list;
+}
+
+function xmasSortByGroup(items) {
+  const order = xmasGroupList().map(g => g.key);
+  return items
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => (order.indexOf(a.p.group) - order.indexOf(b.p.group)) || (a.i - b.i))
+    .map(x => x.p);
+}
+
+function xmasSetGroup(key) {
+  xmasActiveGroup = key;
+  renderXmas();
+}
+
+function xmasFiltered() {
+  const q = document.getElementById('xsearch').value.trim().toLowerCase();
+  return xmasProducts.filter(p =>
+    (xmasActiveGroup === null || p.group === xmasActiveGroup) &&
+    (!q || [p.name, p.price, p.description, p.code, p.ingredients].some(v => v.toLowerCase().includes(q))));
+}
+
+function xmasCardHTML(p) {
+  const sel = xmasSelected.has(p.id);
+  return `
+    <article class="xcard${sel ? ' selected' : ''}" onclick="xmasToggle(${p.id})">
+      <div class="xcard-check">${sel ? '✓' : ''}</div>
+      <div class="xcard-head">
+        <div class="xcard-name">${esc(p.name)}</div>
+        <div class="xcard-price">${esc(p.price)}</div>
+      </div>
+      <div class="xcard-body">
+        ${p.description ? `<div class="xcard-desc">${esc(p.description)}</div>` : ''}
+        ${p.ingredients
+          ? `<div class="xcard-ing"><strong>Ainesosat:</strong> ${esc(p.ingredients)}</div>`
+          : '<div class="xcard-ing empty">Ei ainesosaluetteloa</div>'}
+      </div>
+      <div class="xcard-foot">
+        ${p.code
+          ? `<span class="xcard-code">${esc(p.code)}</span>`
+          : '<span class="xcard-code missing">ei koodia</span>'}
+        <div class="xcard-actions">
+          <button class="xbtn" onclick="event.stopPropagation(); xmasOpenForm(${p.id})">Muokkaa</button>
+          <button class="xbtn danger" onclick="event.stopPropagation(); xmasDelete(${p.id})">Poista</button>
+        </div>
+      </div>
+    </article>`;
+}
+
+function xmasGroupLabel(key) {
+  return XMAS_GROUPS.find(g => g.key === key)?.label ?? XMAS_OTHER_LABEL;
+}
+
+function renderXmas() {
+  const groups = xmasGroupList();
+  // ”Muut”-ryhmä katoaa, kun sen viimeinen tuote poistetaan tai siirretään.
+  if (xmasActiveGroup !== null && !groups.some(g => g.key === xmasActiveGroup)) xmasActiveGroup = null;
+
+  document.getElementById('xgroupTabs').innerHTML =
+    [{ key: null, label: 'Kaikki' }, ...groups].map(g => `
+      <button class="xgroup-tab${g.key === xmasActiveGroup ? ' active' : ''}"
+              onclick="xmasSetGroup(${g.key === null ? 'null' : `'${g.key}'`})">${esc(g.label)}</button>`).join('');
+
+  const grid  = document.getElementById('xgrid');
+  const items = xmasFiltered();
+  const searching = !!document.getElementById('xsearch').value.trim();
+  document.getElementById('xselCount').textContent = `${xmasSelected.size} valittu`;
+
+  const html = groups
+    .filter(g => xmasActiveGroup === null || g.key === xmasActiveGroup)
+    .map(g => {
+      const inGroup = items.filter(p => p.group === g.key);
+      if (!inGroup.length && searching) return '';
+      const allSelected = inGroup.length && inGroup.every(p => xmasSelected.has(p.id));
+      return `
+    <div class="xgroup-head">
+      <h2>${esc(g.label)}</h2>
+      <span class="xgroup-count">${inGroup.length} ${inGroup.length === 1 ? 'tuote' : 'tuotetta'}</span>
+      <div class="xgroup-actions">
+        <button class="xbtn strong" onclick="xmasOpenGroupEditor('${g.key}')">Muokkaa ryhmää</button>
+        ${inGroup.length ? `
+        <button class="xbtn" onclick="xmasPrintGroup('${g.key}')">Tulosta ryhmä</button>
+        <button class="xbtn" onclick="xmasSelectGroup('${g.key}')">${allSelected ? 'Poista ryhmän valinnat' : 'Valitse ryhmä'}</button>` : ''}
+      </div>
+    </div>` + (inGroup.length
+        ? inGroup.map(xmasCardHTML).join('')
+        : '<p class="xgroup-empty">Ei vielä tuotteita – lisää ne painamalla ”Muokkaa ryhmää”.</p>');
+    }).join('');
+
+  grid.innerHTML = html || '<p class="no-results">Ei tuloksia – kokeile toista hakua.</p>';
+}
+
+// Valitsee ryhmän näkyvät tuotteet; jos kaikki on jo valittu, poistaa valinnat.
+function xmasSelectGroup(key) {
+  const inGroup = xmasFiltered().filter(p => p.group === key);
+  const allSelected = inGroup.every(p => xmasSelected.has(p.id));
+  inGroup.forEach(p => allSelected ? xmasSelected.delete(p.id) : xmasSelected.add(p.id));
+  renderXmas();
+}
+
+function xmasToggle(id) {
+  xmasSelected.has(id) ? xmasSelected.delete(id) : xmasSelected.add(id);
+  renderXmas();
+}
+function xmasSelectAll()   { xmasFiltered().forEach(p => xmasSelected.add(p.id)); renderXmas(); }
+function xmasDeselectAll() { xmasSelected.clear(); renderXmas(); }
+
+/* ── add / edit / delete ── */
+
+let xmasEditingId = null;
+
+function xmasOpenForm(id) {
+  const p = xmasProducts.find(x => x.id === id);
+  xmasEditingId = p ? p.id : null;
+  document.getElementById('xformTitle').textContent = p ? 'Muokkaa tuotetta' : 'Lisää tuote';
+  document.getElementById('xfGroup').innerHTML =
+    [...XMAS_GROUPS, { key: '', label: `${XMAS_OTHER_LABEL} (ei ryhmää)` }]
+      .map(g => `<option value="${g.key}">${esc(g.label)}</option>`).join('');
+  // Uusi tuote saa oletuksena sen ryhmän, jota parhaillaan katsotaan.
+  document.getElementById('xfGroup').value = p ? p.group : (xmasActiveGroup ?? XMAS_GROUPS[0].key);
+  document.getElementById('xfName').value  = p ? p.name : '';
+  document.getElementById('xfPrice').value = p ? p.price : '';
+  document.getElementById('xfCode').value  = p ? p.code : '';
+  document.getElementById('xfDesc').value  = p ? p.description : '';
+  document.getElementById('xfIng').value   = p ? p.ingredients : '';
+  document.getElementById('xformErrors').hidden = true;
+  document.getElementById('xdialog').showModal();
+  document.getElementById('xfName').focus();
+}
+
+function xmasSubmitForm(event) {
+  event.preventDefault();
+  const val = id => document.getElementById(id).value.trim();
+  const p = {
+    group: document.getElementById('xfGroup').value,
+    name: val('xfName'), price: val('xfPrice'), description: val('xfDesc'),
+    code: val('xfCode'), ingredients: val('xfIng').replace(/\s+/g, ' '),
+  };
+  const errors = xmasValidate(p);
+  const box = document.getElementById('xformErrors');
+  if (errors.length) {
+    box.innerHTML = errors.map(esc).join('<br>');
+    box.hidden = false;
+    return;
+  }
+  const existing = xmasProducts.find(x => x.id === xmasEditingId);
+  if (existing) Object.assign(existing, p);
+  else xmasProducts.push({ id: xmasNextId(), ...p });
+  xmasSave();
+  document.getElementById('xdialog').close();
+  renderXmas();
+}
+
+function xmasDelete(id) {
+  const p = xmasProducts.find(x => x.id === id);
+  if (!p || !confirm(`Poistetaanko ”${p.name}”?`)) return;
+  xmasProducts = xmasProducts.filter(x => x.id !== id);
+  xmasSelected.delete(id);
+  xmasSave();
+  renderXmas();
+}
+
+/* ── edit a whole group at once ── */
+
+let xmasGroupEditing = null;
+
+function xmasGroupRowHTML(p) {
+  return `
+    <div class="xg-row" data-id="${p ? p.id : ''}">
+      <input class="xg-name"  type="text" maxlength="60" autocomplete="off" placeholder="Tuotteen nimi" value="${p ? esc(p.name) : ''}">
+      <input class="xg-price" type="text" maxlength="24" autocomplete="off" placeholder="39,90 €/kg" value="${p ? esc(p.price) : ''}">
+      <input class="xg-code"  type="text" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="0000" value="${p ? esc(p.code) : ''}">
+      <input class="xg-desc"  type="text" maxlength="90" autocomplete="off" placeholder="Lyhyt kuvaus" value="${p ? esc(p.description) : ''}">
+      <button type="button" class="xbtn danger" onclick="xmasGroupToggleRow(this)">Poista</button>
+      <textarea class="xg-ing" maxlength="900" rows="2" placeholder="Ainesosat">${p ? esc(p.ingredients) : ''}</textarea>
+    </div>`;
+}
+
+function xmasOpenGroupEditor(key) {
+  xmasGroupEditing = key;
+  const items = xmasProducts.filter(p => p.group === key);
+  document.getElementById('xgTitle').textContent = `Muokkaa ryhmää: ${xmasGroupLabel(key)}`;
+  document.getElementById('xgRows').innerHTML = items.length ? items.map(xmasGroupRowHTML).join('') : xmasGroupRowHTML(null);
+  document.getElementById('xgErrors').hidden = true;
+  document.getElementById('xgdialog').showModal();
+  document.querySelector('#xgRows .xg-row:last-child .xg-name')?.focus();
+}
+
+function xmasGroupAddRow() {
+  const rows = document.getElementById('xgRows');
+  rows.insertAdjacentHTML('beforeend', xmasGroupRowHTML(null));
+  rows.lastElementChild.querySelector('.xg-name').focus();
+}
+
+// Poisto tapahtuu vasta tallennettaessa; siihen asti rivin voi palauttaa.
+function xmasGroupToggleRow(btn) {
+  const row = btn.closest('.xg-row');
+  const removed = row.classList.toggle('removed');
+  row.querySelectorAll('input, textarea').forEach(el => { el.disabled = removed; });
+  btn.textContent = removed ? 'Palauta' : 'Poista';
+}
+
+function xmasGroupSave(andPrint) {
+  const key = xmasGroupEditing;
+  const errors = [], keep = [], removeIds = [];
+
+  [...document.querySelectorAll('#xgRows .xg-row')].forEach((row, i) => {
+    row.classList.remove('error');
+    const id = Number(row.dataset.id) || null;
+    if (row.classList.contains('removed')) { if (id) removeIds.push(id); return; }
+    const val = c => row.querySelector(c).value.trim();
+    const p = {
+      group: key, name: val('.xg-name'), price: val('.xg-price'), description: val('.xg-desc'),
+      code: val('.xg-code'), ingredients: val('.xg-ing').replace(/\s+/g, ' '),
+    };
+    if (!id && !p.name && !p.price && !p.description && !p.code && !p.ingredients) return;   // tyhjä uusi rivi
+    const errs = xmasValidate(p);
+    if (errs.length) {
+      row.classList.add('error');
+      errors.push(`Rivi ${i + 1}${p.name ? ` (${p.name})` : ''}: ${errs.join(' ')}`);
+    }
+    keep.push({ id, p });
+  });
+
+  const box = document.getElementById('xgErrors');
+  if (errors.length) {
+    box.innerHTML = errors.map(esc).join('<br>');
+    box.hidden = false;
+    box.scrollIntoView({ block: 'nearest' });
+    return;
+  }
+  if (removeIds.length && !confirm(removeIds.length === 1 ? 'Poistetaanko yksi tuote?' : `Poistetaanko ${removeIds.length} tuotetta?`)) return;
+
+  keep.forEach(({ id, p }) => {
+    const existing = id && xmasProducts.find(x => x.id === id);
+    if (existing) Object.assign(existing, p);
+    else xmasProducts.push({ id: xmasNextId(), ...p });
+  });
+  xmasProducts = xmasProducts.filter(x => !removeIds.includes(x.id));
+  removeIds.forEach(id => xmasSelected.delete(id));
+
+  xmasSave();
+  document.getElementById('xgdialog').close();
+  renderXmas();
+  if (andPrint) xmasPrintGroup(key);
+}
+
+/* ── print ── */
+
+function xmasPrint(items) {
+  if (!items.length) { alert('Ei tulostettavia tuotteita.'); return; }
+  const printArea = document.getElementById('print-area');
+  printArea.innerHTML = buildXmasStaffCards(items) + buildXmasPriceCards(items);
+  window.onafterprint = () => { printArea.innerHTML = ''; };
+  window.print();
+}
+
+function xmasPrintGroup(key) {
+  xmasPrint(xmasProducts.filter(p => p.group === key));
+}
+
+// Tulosta-painike on yhteinen: marinadivälilehdellä se toimii kuten ennenkin.
+const marinadeGeneratePDF = generatePDF;
+generatePDF = function () {
+  if (activeView !== 'joulu') return marinadeGeneratePDF();
+  if (!xmasSelected.size) { alert('Valitse ensin vähintään yksi tuote tai paina ryhmän kohdalla ”Tulosta ryhmä”.'); return; }
+  xmasPrint(xmasSortByGroup(xmasProducts.filter(p => xmasSelected.has(p.id))));
+};
+
+// Kortin koko valitaan itse (6, 4, 3 tai 2 korttia sivulla), joten eri kerroilla ja
+// eri ryhmistä tulostetut kortit ovat keskenään samankokoisia. Vajaa sivu jää lopusta tyhjäksi.
+const XMAS_TYPE_SCALE = { 2: 1.7, 3: 1.45, 4: 1.25, 6: 1 };
+
+function xmasPerPage() {
+  const n = Number(document.getElementById('xperPage').value);
+  return XMAS_TYPE_SCALE[n] ? n : 6;
+}
+
+function xmasPages(items, cardHTML) {
+  const perPage = xmasPerPage();
+  const pages = [];
+  for (let i = 0; i < items.length; i += perPage) {
+    const chunk = items.slice(i, i + perPage);
+    pages.push(`<div class="print-page" style="--card-count:${perPage}; --xs:${XMAS_TYPE_SCALE[perPage]}">${chunk.map(p => cardHTML(p, perPage)).join('')}</div>`);
+  }
+  return pages.join('');
+}
+
+function buildXmasStaffCards(items) {
+  return xmasPages(items, (p, perPage) => {
+    // Kortin korkeus kasvaa, kun sivulla on vähemmän kortteja → enemmän tilaa tekstille.
+    const room = 6 / perPage;
+    const len  = p.ingredients.length;
+    const size = len > 700 * room ? ' xs' : len > 520 * room ? ' sm' : len > 330 * room ? ' md' : '';
+    return `
+      <div class="xicard">
+        <div class="xicard-header">
+          <div class="xicard-name">${esc(p.name)}</div>
+          <div class="xicard-price">${esc(p.price)}</div>
+          <div class="xicard-code">${esc(p.code)}</div>
+        </div>
+        <div class="xicard-body">
+          <div class="xicard-ingredients${size}">${xmasHighlight(p.ingredients)}</div>
+        </div>
+      </div>`;
+  });
+}
+
+function xmasPriceHTML(price) {
+  const m = price.match(/^(.*?€)\s*(\S.*)$/);
+  return m ? `${esc(m[1])}<span class="unit">${esc(m[2])}</span>` : esc(price);
+}
+
+// Nimen koko on sama kaikissa korteissa, jotta tiski näyttää yhtenäiseltä: sen määrää
+// koko listan vaativin nimi (pitkä nimi tai pitkä yhdyssana). 0 = 27 pt, 1 = 23 pt, 2 = 19 pt.
+function xmasNameLevel(name) {
+  const longest = Math.max(...name.split(/[\s-]+/).map(w => w.length));
+  return (name.length > 48 || longest > 23) ? 2 : (name.length > 40 || longest > 19) ? 1 : 0;
+}
+
+function buildXmasPriceCards(items) {
+  const level    = Math.max(0, ...[...xmasProducts, ...items].map(p => xmasNameLevel(p.name)));
+  const nameSize = ['', ' md', ' sm'][level];
+  return xmasPages(items, p => {
+    const priceSize = p.price.length > 14 ? ' long' : '';
+    return `
+      <div class="xscard">
+        <div class="xscard-top">
+          <div class="xscard-name${nameSize}">${esc(p.name)}</div>
+          <div class="xscard-price${priceSize}">${xmasPriceHTML(p.price)}</div>
+        </div>
+        <div class="xscard-rule"></div>
+        ${p.description ? `<div class="xscard-desc">${esc(p.description)}</div>` : ''}
+      </div>`;
+  });
+}
+
+setView(viewFromHash());
 </script>
 </body>
 </html>
