@@ -298,105 +298,96 @@
     body.view-joulu #controls-joulu { display: flex; }
     body.view-joulu #xgrid { display: grid; }
 
-    @media screen { body.view-joulu { background: #efe9dc; } }
-    body.view-joulu header { background: #17352a; border-bottom: 2px solid #c8a45c; }
-    body.view-joulu header h1 { font-family: Georgia, 'Times New Roman', serif; }
-    body.view-joulu header h1 span { color: #c8a45c; }
-    body.view-joulu .view-tab.active { color: #17352a; }
-    body.view-joulu .btn-primary { background: #c8a45c; color: #17352a; }
-    body.view-joulu .selected-count { color: rgba(246,239,224,.7); }
+    @media screen { body.view-joulu { background: #efefee; } }
+    body.view-joulu header { background: #262626; }
+    body.view-joulu header h1 span { color: rgba(255,255,255,.6); }
+    body.view-joulu .view-tab.active { background: #fff; color: #262626; }
+    body.view-joulu .btn-primary { background: #c3272f; color: #fff; }
+    body.view-joulu .selected-count { color: rgba(255,255,255,.7); }
 
     .xtools { margin-left: auto; display: flex; gap: 2px; }
     .btn-link {
       background: none; border: none; cursor: pointer; padding: 7px 6px;
-      font-size: .8rem; font-weight: 600; color: rgba(246,239,224,.7);
+      font-size: .8rem; font-weight: 600; color: rgba(255,255,255,.7);
       text-decoration: underline; text-underline-offset: 3px;
     }
     .btn-link:hover { color: #fff; }
-    .btn-plain { background: #ebe5d6; color: #333; }
+    .btn-plain { background: #e6e6e3; color: #333; }
 
     .xgroup-tabs { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px; }
     .xgroup-tab {
-      padding: 5px 12px; border: 1.5px solid rgba(246,239,224,.25);
+      padding: 5px 12px; border: 1.5px solid rgba(255,255,255,.25);
       border-radius: 6px; font-size: .82rem; font-weight: 600;
-      cursor: pointer; background: transparent; color: rgba(246,239,224,.75);
+      cursor: pointer; background: transparent; color: rgba(255,255,255,.75);
       transition: all .15s;
     }
-    .xgroup-tab.active { background: #c8a45c; border-color: #c8a45c; color: #17352a; }
-    .xgroup-tab:hover:not(.active) { border-color: rgba(246,239,224,.6); color: #fff; }
+    .xgroup-tab.active { background: #fff; border-color: #fff; color: #262626; }
+    .xgroup-tab:hover:not(.active) { border-color: rgba(255,255,255,.6); color: #fff; }
 
     .xgroup-head {
       grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px;
-      padding: 6px 0 6px; border-bottom: 1px solid #c8a45c;
+      padding: 6px 0 6px; border-bottom: 1px solid #cfcfcb;
     }
     .xgroup-head:not(:first-child) { margin-top: 10px; }
-    .xgroup-head h2 {
-      font: 700 1.15rem Georgia, 'Times New Roman', serif; color: #17352a;
-    }
-    .xgroup-count { font-size: .8rem; color: #8a826f; }
+    .xgroup-head h2 { font-size: 1.1rem; font-weight: 700; color: #262626; }
+    .xgroup-count { font-size: .8rem; color: #77776f; }
     .xgroup-actions { margin-left: auto; display: flex; gap: 6px; }
     .xgroup-actions .xbtn { padding: 4px 11px; font-size: .78rem; }
-    .xbtn.strong { background: #17352a; border-color: #17352a; color: #f6efe0; }
-    .xbtn.strong:hover { background: #21483a; }
-    .xgroup-empty { grid-column: 1 / -1; font-size: .85rem; font-style: italic; color: #9a927f; padding: 2px 0 6px; }
+    .xbtn.strong { background: #262626; border-color: #262626; color: #fff; }
+    .xbtn.strong:hover { background: #404040; }
+    .xgroup-empty { grid-column: 1 / -1; font-size: .85rem; font-style: italic; color: #8c8c86; padding: 2px 0 6px; }
 
     .xcard {
-      background: #fffdf8; border-radius: 10px; overflow: hidden;
-      box-shadow: 0 2px 6px rgba(23,53,42,.14); display: flex;
+      background: #fff; border-radius: 10px; overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,.12); display: flex;
       flex-direction: column; cursor: pointer; position: relative;
       transition: box-shadow .15s, transform .15s;
     }
-    .xcard:hover { box-shadow: 0 6px 18px rgba(23,53,42,.2); transform: translateY(-2px); }
-    .xcard.selected { outline: 3px solid #7b1e2b; }
+    .xcard:hover { box-shadow: 0 6px 18px rgba(0,0,0,.18); transform: translateY(-2px); }
+    .xcard.selected { outline: 3px solid #c3272f; }
     .xcard-check {
       position: absolute; top: 12px; right: 12px;
       width: 22px; height: 22px; border-radius: 50%;
-      border: 2px solid rgba(246,239,224,.7);
+      border: 2px solid rgba(255,255,255,.7);
       display: flex; align-items: center; justify-content: center;
-      font-size: .9rem; color: #f6efe0;
+      font-size: .9rem; color: #fff;
     }
-    .xcard.selected .xcard-check { background: #7b1e2b; border-color: #7b1e2b; }
-    .xcard-head {
-      background: #17352a; color: #f6efe0;
-      padding: 16px 44px 12px 16px; border-bottom: 2px solid #c8a45c;
-    }
+    .xcard.selected .xcard-check { background: #c3272f; border-color: #c3272f; }
+    .xcard-head { background: #262626; color: #fff; padding: 16px 44px 13px 16px; }
     .xcard-name {
-      font: 700 1.15rem/1.25 Georgia, 'Times New Roman', serif;
-      overflow-wrap: anywhere;
+      font-size: 1.05rem; font-weight: 800; line-height: 1.25;
+      font-variant: small-caps; letter-spacing: .05em; overflow-wrap: anywhere;
     }
     .xcard-price {
-      font: 700 1.35rem/1.2 Georgia, 'Times New Roman', serif;
-      color: #c8a45c; margin-top: 6px; overflow-wrap: anywhere;
+      font-size: 1.45rem; font-weight: 300; line-height: 1.2;
+      margin-top: 5px; overflow-wrap: anywhere;
     }
     .xcard-body { padding: 12px 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
-    .xcard-desc {
-      font: italic .9rem/1.4 Georgia, 'Times New Roman', serif;
-      color: #4a4538; overflow-wrap: anywhere;
-    }
+    .xcard-desc { font-size: .9rem; font-style: italic; line-height: 1.4; color: #444; overflow-wrap: anywhere; }
     .xcard-ing {
       font-size: .75rem; color: #666; line-height: 1.45;
-      border-top: 1px solid #ece5d5; padding-top: 7px; overflow-wrap: anywhere;
+      border-top: 1px solid #e6e6e3; padding-top: 7px; overflow-wrap: anywhere;
       display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     }
     .xcard-ing strong { color: #444; }
     .xcard-ing.empty { font-style: italic; color: #aaa; }
     .xcard-foot { padding: 8px 16px 12px; display: flex; align-items: center; gap: 8px; }
     .xcard-code {
-      font: 700 .82rem ui-monospace, 'Cascadia Mono', Consolas, 'Courier New', monospace;
-      letter-spacing: .08em; color: #17352a; background: #faf5e8;
-      border: 1px solid #c8a45c; border-radius: 4px; padding: 2px 8px;
+      font-size: .82rem; font-weight: 700; letter-spacing: .08em;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: #262626; border: 1px solid #b9bab5; border-radius: 4px; padding: 2px 8px;
     }
     .xcard-code.missing {
-      font: 600 .72rem 'Segoe UI', system-ui, sans-serif; letter-spacing: 0;
-      color: #aaa; background: none; border-style: dashed; border-color: #d0c8b6;
+      font-size: .72rem; font-weight: 600; letter-spacing: 0;
+      color: #aaa; border-style: dashed; border-color: #cfcfcb;
     }
     .xcard-actions { margin-left: auto; display: flex; gap: 6px; }
     .xbtn {
-      border: 1px solid #d8d0bd; background: #fff; color: #333; border-radius: 5px;
+      border: 1px solid #d0d0cc; background: #fff; color: #333; border-radius: 5px;
       padding: 3px 9px; font-size: .75rem; font-weight: 600; cursor: pointer;
     }
-    .xbtn:hover { background: #f6efe0; }
-    .xbtn.danger { color: #7b1e2b; border-color: #e3c5c9; }
+    .xbtn:hover { background: #f1f1ef; }
+    .xbtn.danger { color: #a11d27; border-color: #e6c4c7; }
 
     dialog:not([open]) { display: none; }
     #xdialog, #xgdialog {
@@ -406,7 +397,7 @@
     #xdialog  { width: min(520px, 94vw); }
     #xgdialog { width: min(1080px, 96vw); max-height: 92vh; }
     #xgdialog form { display: flex; flex-direction: column; max-height: 92vh; }
-    #xdialog::backdrop, #xgdialog::backdrop { background: rgba(10,25,20,.55); }
+    #xdialog::backdrop, #xgdialog::backdrop { background: rgba(0,0,0,.55); }
 
     /* group editor: one row per product */
     .xg-body { padding: 14px 20px 16px; overflow: auto; flex: 1; }
@@ -414,15 +405,15 @@
       display: grid; grid-template-columns: 2fr 1.1fr 78px 2fr 76px; gap: 6px 8px;
     }
     .xg-cols { font-size: .74rem; font-weight: 700; color: #555; padding-bottom: 6px; }
-    .xg-row { padding: 10px 6px; margin: 0 -6px; border-top: 1px solid #ece5d5; border-radius: 6px; }
+    .xg-row { padding: 10px 6px; margin: 0 -6px; border-top: 1px solid #e6e6e3; border-radius: 6px; }
     .xg-row input, .xg-row textarea {
-      width: 100%; padding: 7px 9px; border: 1px solid #cfc8b8; border-radius: 6px;
+      width: 100%; padding: 7px 9px; border: 1px solid #c9c9c5; border-radius: 6px;
       font: inherit; font-size: .9rem; color: #222; background: #fff;
     }
-    .xg-row input:focus, .xg-row textarea:focus { outline: 2px solid #c8a45c; border-color: #c8a45c; }
+    .xg-row input:focus, .xg-row textarea:focus { outline: 2px solid #262626; border-color: #262626; }
     .xg-row textarea { grid-column: 1 / 5; resize: vertical; line-height: 1.35; min-height: 44px; }
     .xg-row .xbtn { align-self: center; padding: 6px 4px; }
-    .xg-row.removed input, .xg-row.removed textarea { opacity: .45; text-decoration: line-through; background: #f3efe6; }
+    .xg-row.removed input, .xg-row.removed textarea { opacity: .45; text-decoration: line-through; background: #f1f1ef; }
     .xg-row.error { background: #fbeaec; }
     .xg-add { margin-top: 10px; padding: 6px 12px; font-size: .82rem; }
     .xg-hint { font-size: .72rem; color: #888; margin-top: 10px; }
@@ -431,111 +422,127 @@
       .xg-row { grid-template-columns: 1fr 1fr; }
       .xg-row textarea { grid-column: 1 / -1; }
     }
-    .xform-head {
-      background: #17352a; color: #f6efe0; padding: 14px 20px;
-      font: 700 1.1rem Georgia, 'Times New Roman', serif;
-      border-bottom: 2px solid #c8a45c;
-    }
+    .xform-head { background: #262626; color: #fff; padding: 14px 20px; font-size: 1.1rem; font-weight: 700; }
     .xform-body { padding: 16px 20px 4px; display: grid; gap: 12px; }
     .xrow { display: grid; grid-template-columns: 1fr 130px; gap: 12px; }
     .xfield label { display: block; font-size: .78rem; font-weight: 700; color: #444; margin-bottom: 4px; }
     .xfield input, .xfield textarea, .xfield select {
-      width: 100%; padding: 8px 10px; border: 1px solid #cfc8b8; border-radius: 6px;
+      width: 100%; padding: 8px 10px; border: 1px solid #c9c9c5; border-radius: 6px;
       font: inherit; font-size: .95rem; color: #222; background: #fff;
     }
     .xfield textarea { min-height: 96px; resize: vertical; line-height: 1.4; }
-    .xfield input:focus, .xfield textarea:focus, .xfield select:focus { outline: 2px solid #c8a45c; border-color: #c8a45c; }
+    .xfield input:focus, .xfield textarea:focus, .xfield select:focus { outline: 2px solid #262626; border-color: #262626; }
     .xhint { font-size: .72rem; color: #888; margin-top: 3px; }
     .xform-errors {
-      background: #fbeaec; color: #7b1e2b; border-radius: 6px;
+      background: #fbeaec; color: #a11d27; border-radius: 6px;
       padding: 8px 12px; font-size: .82rem; line-height: 1.5;
     }
     .xform-foot { padding: 12px 20px 16px; display: flex; justify-content: flex-end; gap: 8px; }
 
+    /* ── joulutiski: print sheet ── */
+    /* Korttien väliin ei paineta viivoja. Leikkauskohdat näkyvät lyhyinä merkkeinä arkin
+       valkoisessa reunassa; niitä varten sivun sivumarginaali on kapeampi, ja arkki pysyy
+       190 mm leveänä sivun keskellä. Selain, joka ei tunne nimettyjä sivuja, tulostaa
+       arkin entiseen tapaan ilman merkkejä. */
+    @page xmas { size: A4; margin: 10mm 4mm; }
+    .xpage { position: relative; }
+    .xcut { display: none; position: absolute; left: -5.5mm; right: -5.5mm; height: 0; pointer-events: none; }
+    .xcut::before, .xcut::after {
+      content: ''; position: absolute; top: -.1mm; width: 4mm; border-top: .2mm solid #000;
+    }
+    .xcut::before { left: 0; }
+    .xcut::after  { right: 0; }
+    @supports (page: xmas) {
+      .xcut { display: block; }
+      @media print { .print-page.xpage { page: xmas; margin: 0 auto; } }
+    }
+
+    /* Piilotettu mittausalue: nimien koko sovitetaan oikeilla kirjasimilla ennen tulostusta. */
+    #xmeasure { position: fixed; left: -400mm; top: 0; visibility: hidden; pointer-events: none; }
+    #xmeasure .print-page {
+      display: grid; grid-template-rows: repeat(var(--card-count), 1fr);
+      width: 190mm; height: 277mm;
+    }
+    @media print { #xmeasure { display: none; } }
+
     /* ── joulutiski: staff cards (print) ── */
     .xicard {
       display: flex; flex-direction: column; overflow: hidden;
-      background: #fff; border-top: 1px solid #d9d2c0; min-height: 0;
+      background: #fff; min-height: 0;
     }
-    .xicard:first-child { border-top: none; }
     .xicard-header {
-      background: #17352a; color: #f6efe0; padding: 2.5mm 8mm;
+      background: #262626; color: #fff; padding: 2.5mm 8mm;
       display: flex; align-items: center; gap: 5mm; flex-shrink: 0;
-      border-bottom: .6mm solid #c8a45c;
     }
     .xicard-name {
       flex: 1; min-width: 0; overflow-wrap: anywhere;
-      font: 800 15pt/1.2 'Segoe UI', system-ui, sans-serif; letter-spacing: .02em;
+      font: 800 15pt/1.2 'Segoe UI', system-ui, sans-serif;
+      font-variant: small-caps; letter-spacing: .04em;
     }
-    .xicard-price {
-      font: 600 10.5pt 'Segoe UI', system-ui, sans-serif;
-      color: rgba(246,239,224,.85); white-space: nowrap;
-    }
+    .xicard-price { font: 400 11pt 'Segoe UI', system-ui, sans-serif; white-space: nowrap; }
     .xicard-code {
-      font: 700 17pt/1 ui-monospace, 'Cascadia Mono', Consolas, 'Courier New', monospace;
-      letter-spacing: .12em; color: #fff; white-space: nowrap; text-align: center;
-      border: .5mm solid #c8a45c; border-radius: 1mm;
-      padding: 1.6mm 3mm 1.2mm; min-width: 24mm; min-height: 9.5mm;
+      font: 700 17pt/1 'Segoe UI', system-ui, sans-serif;
+      font-variant-numeric: lining-nums tabular-nums; letter-spacing: .14em;
+      white-space: nowrap; text-align: center;
+      border: .45mm solid #fff; border-radius: 1mm;
+      padding: 1.7mm 2.2mm 1.5mm 3.1mm; min-width: 24mm; min-height: 9.5mm;
     }
     .xicard-body {
       padding: 2.5mm 8mm; flex: 1; min-height: 0;
       display: flex; align-items: flex-start;
     }
     .xicard-ingredients {
-      font: 11pt/1.5 'Segoe UI', system-ui, sans-serif; color: #333;
+      margin: auto 0; font: 11pt/1.5 'Segoe UI', system-ui, sans-serif; color: #000;
       overflow-wrap: anywhere;
     }
-    .xicard-ingredients { margin: auto 0; }
     .xicard-ingredients.md { font-size: 9.5pt; line-height: 1.4; }
     .xicard-ingredients.sm { font-size: 8pt; line-height: 1.35; }
     .xicard-ingredients.xs { font-size: 7pt; line-height: 1.3; }
-    .xicard-ingredients strong { color: #111; font-weight: 700; }
+    .xicard-ingredients strong { font-weight: 700; }
 
     /* ── joulutiski: customer price cards (print) ── */
+    /* Yksi pohjaväri ja valkoinen teksti, ei kehyksiä eikä viivoja. Nimi vasemmalla,
+       hinta oikealla, kuvaus kortin alareunassa. --xs = korttikoon kerroin (xmasPages),
+       --nf = nimien yhteinen sovituskerroin (xmasNameFactor). */
     .xscard {
-      position: relative; display: flex; flex-direction: column; justify-content: center;
-      background: #17352a; color: #f6efe0; padding: 0 10mm;
-      overflow: hidden; min-height: 0;
-      border-top: 1px solid rgba(200,164,92,.3);
+      min-height: 0; overflow: hidden; background: #262626; color: #fff;
+      display: grid; grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto minmax(min-content, 1fr);
+      padding: calc(4mm * var(--xs, 1)) calc(11mm + 1mm * var(--xs, 1));
+      font-family: 'Segoe UI', system-ui, sans-serif; text-rendering: geometricPrecision;
     }
-    .xscard:first-child { border-top: none; }
-    .xscard::before {
-      content: ''; position: absolute; inset: 2.5mm; pointer-events: none;
-      border: .25mm solid rgba(200,164,92,.55);
+    .xscard-main {
+      grid-row: 2; display: flex; flex-wrap: wrap;
+      align-items: flex-end; align-items: last baseline;
+      column-gap: calc(6mm * var(--xs, 1)); row-gap: calc(1.2mm * var(--xs, 1));
     }
-    .xscard-top {
-      display: flex; flex-wrap: wrap; align-items: flex-end; align-items: last baseline;
-      gap: 0 calc(6mm * var(--xs, 1));
-    }
+    /* font-variant ja letter-spacing vasta font-lyhenteen jälkeen: lyhenne nollaa ne. */
     .xscard-name {
-      flex: 1 1 0; max-width: 100%; overflow-wrap: break-word;
-      font: 700 27pt/1.12 Georgia, 'Times New Roman', serif; letter-spacing: .01em;
-      font-size: calc(27pt * var(--xs, 1));
+      flex: 1 1 0; max-width: 100%; overflow-wrap: break-word; text-wrap: balance;
+      font: 800 calc(22pt * var(--xs, 1) * var(--nf, 1))/1.12 'Segoe UI', system-ui, sans-serif;
+      font-variant: small-caps; letter-spacing: .06em;
     }
-    .xscard-name.md { font-size: calc(23pt * var(--xs, 1)); }
-    .xscard-name.sm { font-size: calc(19pt * var(--xs, 1)); }
-    .xscard-price {
-      flex: none; margin-left: auto; white-space: nowrap; color: #c8a45c;
-      font: 700 30pt/1.12 Georgia, 'Times New Roman', serif;
-      font-size: calc(30pt * var(--xs, 1));
+    .xscard-price { flex: none; margin-left: auto; max-width: 100%; white-space: nowrap; }
+    .xscard-price .amt {
+      font: 300 calc(42pt * var(--xs, 1))/1 'Segoe UI', system-ui, sans-serif;
+      font-variant-numeric: lining-nums tabular-nums;
     }
-    .xscard-price .unit { font-size: .55em; font-weight: 400; margin-left: .12em; }
-    .xscard-price.long { font-size: calc(22pt * var(--xs, 1)); }
-    .xscard-rule {
-      position: relative; height: .3mm; background: #c8a45c;
-      margin: calc(3.2mm * var(--xs, 1)) 0 calc(2.6mm * var(--xs, 1));
+    .xscard-price .unit, .xscard-price .pre {
+      font: 400 calc(14.5pt * var(--xs, 1))/1 'Segoe UI', system-ui, sans-serif;
     }
-    .xscard-rule::after {
-      content: ''; position: absolute; left: 50%; top: 50%;
-      width: 1.9mm; height: 1.9mm; background: #c8a45c;
-      transform: translate(-50%, -50%) rotate(45deg);
-      box-shadow: 0 0 0 1.3mm #17352a;
+    .xscard-price .unit { margin-left: .28em; }
+    .xscard-price .pre  { margin-right: .4em; }
+    .xscard-price .txt {
+      font: 400 calc(20pt * var(--xs, 1))/1.15 'Segoe UI', system-ui, sans-serif;
+      white-space: normal; overflow-wrap: break-word;
     }
     .xscard-desc {
-      font: italic 14pt/1.3 Georgia, 'Times New Roman', serif;
-      font-size: calc(14pt * var(--xs, 1));
-      color: rgba(246,239,224,.85); overflow-wrap: anywhere;
+      grid-row: 3; align-self: end; overflow-wrap: break-word;
+      padding: calc(1.5mm * var(--xs, 1)) 0 calc(1.2mm * var(--xs, 1));
+      font: italic 400 calc(14pt * var(--xs, 1))/1.3 'Segoe UI', system-ui, sans-serif;
     }
+    /* Isommissa korteissa (4, 3 tai 2 sivulla) hinta saa oman rivinsä, yhä oikeassa reunassa. */
+    .tworow .xscard-name { flex-basis: 100%; }
   </style>
 </head>
 <body>
@@ -600,6 +607,7 @@
 <main id="grid"></main>
 <section id="xgrid"></section>
 <div id="print-area"></div>
+<div id="xmeasure" aria-hidden="true"></div>
 
 <dialog id="xdialog">
   <form novalidate onsubmit="xmasSubmitForm(event)">
@@ -1956,12 +1964,20 @@ function xmasPerPage() {
   return XMAS_TYPE_SCALE[n] ? n : 6;
 }
 
-function xmasPages(items, cardHTML) {
+// Leikkuumerkit arkin reunaan jokaisen kortinvälin kohdalle. Vajaalla sivulla merkki tulee
+// myös viimeisen kortin alle; arkin omaan ylä- ja alareunaan ei.
+function xmasCutMarks(count, perPage) {
+  return Array.from({ length: Math.min(count, perPage - 1) }, (_, k) =>
+    `<i class="xcut" style="top:${(100 * (k + 1) / perPage).toFixed(4)}%"></i>`).join('');
+}
+
+function xmasPages(items, cardHTML, pageClass = '', pageStyle = '') {
   const perPage = xmasPerPage();
   const pages = [];
   for (let i = 0; i < items.length; i += perPage) {
     const chunk = items.slice(i, i + perPage);
-    pages.push(`<div class="print-page" style="--card-count:${perPage}; --xs:${XMAS_TYPE_SCALE[perPage]}">${chunk.map(p => cardHTML(p, perPage)).join('')}</div>`);
+    pages.push(`<div class="print-page xpage${pageClass}" style="--card-count:${perPage}; --xs:${XMAS_TYPE_SCALE[perPage]}${pageStyle}">`
+      + xmasCutMarks(chunk.length, perPage) + chunk.map(p => cardHTML(p, perPage)).join('') + '</div>');
   }
   return pages.join('');
 }
@@ -1986,33 +2002,90 @@ function buildXmasStaffCards(items) {
   });
 }
 
+// Hinnasta nostetaan summa isoksi; yksikkö (”€/kg”) ja etuliite (”alk.”, ”2 kpl”) jäävät
+// pieniksi. Muu teksti (”Kysy hintaa”) tulostuu sellaisenaan keskikokoisena.
+// Summa voi olla myös väli (”20–25 €”).
+const XMAS_NUMBER    = '(?:\\d{1,3}(?:[ \\u00a0.]\\d{3})+|\\d+)(?:[.,]\\d{1,2})?';
+const XMAS_AMOUNT    = `${XMAS_NUMBER}(?:\\s?[–-]\\s?${XMAS_NUMBER})?`;
+const XMAS_PRICE_RE  = new RegExp(`^(.*?)(${XMAS_AMOUNT})\\s*(€.*)$`);
+const XMAS_AMOUNT_RE = new RegExp(`^${XMAS_AMOUNT}$`);
+
 function xmasPriceHTML(price) {
-  const m = price.match(/^(.*?€)\s*(\S.*)$/);
-  return m ? `${esc(m[1])}<span class="unit">${esc(m[2])}</span>` : esc(price);
+  const text = String(price).trim();
+  const m = text.match(XMAS_PRICE_RE);
+  // Jos summan eteen jäisi numeron pätkä (”12,505 €”) tai yksikössä on toinen summa
+  // (”5 €–10 €”), hintaa ei osata jakaa oikein → se tulostuu sellaisenaan.
+  if (m && !/\d[.,]?$|[–-]\s*$/.test(m[1]) && !/[–-]\s*\d/.test(m[3])) {
+    const pre = m[1].trim();
+    return (pre ? `<span class="pre">${esc(pre)}</span>` : '')
+      + `<span class="amt">${esc(m[2])}</span><span class="unit">${esc(m[3])}</span>`;
+  }
+  return XMAS_AMOUNT_RE.test(text) ? `<span class="amt">${esc(text)}</span>` : `<span class="txt">${esc(text)}</span>`;
 }
 
-// Nimen koko on sama kaikissa korteissa, jotta tiski näyttää yhtenäiseltä: sen määrää
-// koko listan vaativin nimi (pitkä nimi tai pitkä yhdyssana). 0 = 27 pt, 1 = 23 pt, 2 = 19 pt.
-function xmasNameLevel(name) {
-  const longest = Math.max(...name.split(/[\s-]+/).map(w => w.length));
-  return (name.length > 48 || longest > 23) ? 2 : (name.length > 40 || longest > 19) ? 1 : 0;
+// Nimet ovat kaikissa korteissa samaa kokoa, jotta tiski näyttää yhtenäiseltä. Koko
+// mitataan piilossa oikeilla kirjasimilla koko tuotelistasta: suurin koko, jolla
+// yhdenkään nimen sana ei katkea kesken ja jokaisen kortin teksti mahtuu korttiin.
+// Palauttaa kertoimen 0,5–1 (1 = täysi koko).
+function xmasNameFactor(list, cardHTML, twoRow) {
+  const host = document.getElementById('xmeasure');
+  host.innerHTML = xmasPages(list, cardHTML, twoRow ? ' tworow' : '');
+  const cards = [...host.querySelectorAll('.xscard')];
+  const probe = document.createElement('span');
+  probe.style.cssText = 'position:absolute; white-space:nowrap';
+
+  let factor = 1;
+  for (const card of cards) {
+    const main = card.querySelector('.xscard-main');
+    const name = card.querySelector('.xscard-name');
+    // Kuusi sivulla: nimi mahtuu hinnan viereen. Isommissa korteissa sillä on koko rivi.
+    let room = main.getBoundingClientRect().width;
+    if (!twoRow) {
+      room -= card.querySelector('.xscard-price').getBoundingClientRect().width
+            + (parseFloat(getComputedStyle(main).columnGap) || 0);
+    }
+    // Rivi vaihtuu välilyönnin kohdalta ja yhdysmerkin jälkeen, mutta ei sitovan
+    // välilyönnin kohdalta (sellainen voi tulla mukaan Excelistä tai Wordista liitettäessä).
+    const words = name.textContent.split(/[^\S\u00a0\u202f\u2007]+/).flatMap(w => w.match(/[^-]+-*|-+/g) || []);
+    name.appendChild(probe);
+    for (const word of words) {
+      probe.textContent = word;
+      const width = probe.getBoundingClientRect().width;
+      // Ruudulla mitattu leveys voi poiketa tulosteesta hieman → pieni varmuusvara.
+      if (width > room * .96) factor = Math.min(factor, room * .94 / width);
+    }
+    probe.remove();
+  }
+  factor = Math.max(.5, Math.floor(factor * 100) / 100) || .5;
+
+  const pages = [...host.querySelectorAll('.print-page')];
+  const setFactor = f => pages.forEach(pg => pg.style.setProperty('--nf', f));
+  const tooTall   = () => cards.filter(card => card.scrollHeight > card.clientHeight + 1);
+  // Kortti, joka ei mahdu pienimmälläkään nimellä (esim. tiedostosta tuotu ylipitkä kuvaus),
+  // ei saa pienentää muiden korttien nimiä: sitä ei nimen koko korjaa.
+  setFactor(.5);
+  const hopeless = new Set(tooTall());
+  for (;;) {
+    setFactor(factor);
+    if (factor <= .5 || !tooTall().some(card => !hopeless.has(card))) break;
+    factor = Math.max(.5, Math.round((factor - .04) * 100) / 100);
+  }
+  host.innerHTML = '';
+  return factor;
 }
 
 function buildXmasPriceCards(items) {
-  const level    = Math.max(0, ...[...xmasProducts, ...items].map(p => xmasNameLevel(p.name)));
-  const nameSize = ['', ' md', ' sm'][level];
-  return xmasPages(items, p => {
-    const priceSize = p.price.length > 14 ? ' long' : '';
-    return `
+  const twoRow = xmasPerPage() < 6;
+  const card = p => `
       <div class="xscard">
-        <div class="xscard-top">
-          <div class="xscard-name${nameSize}">${esc(p.name)}</div>
-          <div class="xscard-price${priceSize}">${xmasPriceHTML(p.price)}</div>
+        <div class="xscard-main">
+          <div class="xscard-name">${esc(p.name)}</div>
+          <div class="xscard-price">${xmasPriceHTML(p.price)}</div>
         </div>
-        <div class="xscard-rule"></div>
         ${p.description ? `<div class="xscard-desc">${esc(p.description)}</div>` : ''}
       </div>`;
-  });
+  const factor = xmasNameFactor([...new Set([...xmasProducts, ...items])], card, twoRow);
+  return xmasPages(items, card, twoRow ? ' tworow' : '', `; --nf:${factor}`);
 }
 
 setView(viewFromHash());
